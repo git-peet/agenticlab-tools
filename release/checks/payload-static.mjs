@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-export const EXPECTED_PAYLOAD_REVISION = "d07ff5d914dcc73a373a00989a9ba7306c39839b";
+export const EXPECTED_PAYLOAD_REVISION = "c8c00c0ece8b47275d30ae248bdfb77d3eb4bcf7";
 
 function run(command, args, cwd) {
   return new Promise((resolve) => {
