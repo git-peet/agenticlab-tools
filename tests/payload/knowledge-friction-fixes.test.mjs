@@ -139,3 +139,28 @@ test("a write-capable trailing segment still invalidates the removal", async () 
     assert.equal(await shellReferencesKnowledge(CWD, command), true, command);
   }
 });
+
+test("existence checks on knowledge paths are allowed", async () => {
+  // initialize-workspace.md permits a direct `test -e <exact path>` preflight check.
+  // `test` and `[` cannot write, so they belong to the read-only verb set.
+  for (const command of [
+    "test -e AgenticLab/knowledge/INDEX.md",
+    "test -d AgenticLab/knowledge/records",
+    `cd ${CWD} && test -e AgenticLab/knowledge/INDEX.md && echo EXISTS`,
+    "[ -d AgenticLab/knowledge/records ]",
+    "[ -e AgenticLab/knowledge/INDEX.md -o -e AgenticLab/knowledge/MOC-template.md ]",
+  ]) {
+    assert.equal(await shellReferencesKnowledge(CWD, command), false, command);
+  }
+});
+
+test("existence checks cannot be turned into writes", async () => {
+  for (const command of [
+    "test -e AgenticLab/knowledge/INDEX.md > /tmp/x",
+    "test -e AgenticLab/knowledge/INDEX.md && rm AgenticLab/knowledge/INDEX.md",
+    `cd ${CWD} && test -e AgenticLab/knowledge/INDEX.md && echo x > AgenticLab/knowledge/records/a.md`,
+    "test -e AgenticLab/knowledge/INDEX.md; sed -i s/a/b/ AgenticLab/knowledge/records/x.md",
+  ]) {
+    assert.equal(await shellReferencesKnowledge(CWD, command), true, command);
+  }
+});
