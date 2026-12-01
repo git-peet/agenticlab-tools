@@ -1,0 +1,14 @@
+[
+  {"id":"U1","kind":"unambiguous","query":"orphan tag cleanup when deleting a tag","expect":"conversation-tag-semantics"},
+  {"id":"U2","kind":"unambiguous","query":"account export bundle size cap excluded secret fields","expect":"account-export-bundle-contract"},
+  {"id":"U3","kind":"unambiguous","query":"audit event written after the business commit","expect":"post-commit-best-effort-audit"},
+  {"id":"U4","kind":"unambiguous","query":"playwright test writing to the application database","expect":"playwright-compose-targets-app-database"},
+  {"id":"A1","kind":"adjacent","query":"current triage result pointer and revision history","expect":"triage-revision-projection-pattern"},
+  {"id":"A2","kind":"adjacent","query":"filter conversations by whether they have triage results","expect":"conversation-has-triage-filter-semantics"},
+  {"id":"A3","kind":"adjacent","query":"conversation list browser test cached result refetch","expect":"conversation-list-e2e-force-refetch"},
+  {"id":"A4","kind":"adjacent","query":"tag names normalized lowercase maximum length","expect":"conversation-tag-semantics"},
+  {"id":"N1","kind":"negative","query":"kubernetes helm chart rollback"},
+  {"id":"N2","kind":"negative","query":"graphql subscription websocket scaling"},
+  {"id":"N3","kind":"negative","query":"rust async borrow checker lifetime"},
+  {"id":"N4","kind":"negative","query":"image thumbnail cdn invalidation"}
+]
